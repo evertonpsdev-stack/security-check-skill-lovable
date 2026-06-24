@@ -1,0 +1,66 @@
+{
+  "owner": "local",
+  "repo": "security-check",
+  "description": "Skill gerada a partir do arquivo security-check (1).zip.",
+  "homepage": null,
+  "topics": [],
+  "language": null,
+  "stars": 0,
+  "license": null,
+  "defaultBranch": "local",
+  "source": {
+    "type": "archive",
+    "filename": "security-check (1).zip"
+  },
+  "docsIncluded": [
+    "README.md",
+    "PRD.md",
+    "SKILL.md",
+    "references/checklist.md",
+    "references/methodology.md",
+    "references/report-template.md",
+    "references/tools.md",
+    "references/vibe-coding-risks.md"
+  ],
+  "totalArchiveFiles": 9,
+  "security": {
+    "risk": "clean",
+    "score": 0,
+    "filesScanned": 8,
+    "findings": [],
+    "summary": "Mitigado: 4 achado(s) neutralizado(s).",
+    "mitigated": true,
+    "originalFindings": [
+      {
+        "severity": "medium",
+        "category": "Dynamic code execution",
+        "path": "references/checklist.md",
+        "snippet": "eval()",
+        "why": "Uso de eval() ou new Function() — pode executar input não confiável."
+      },
+      {
+        "severity": "high",
+        "category": "Shell + network",
+        "path": "references/checklist.md",
+        "snippet": "child_process + network calls in same file",
+        "why": "Combinação de execução de shell com chamadas HTTP — risco de RCE via input remoto."
+      },
+      {
+        "severity": "critical",
+        "category": "Hardcoded credential",
+        "path": "references/checklist.md",
+        "snippet": "postgres://use…",
+        "why": "DB connection string with password hard-coded no repositório — rotacionar imediatamente."
+      },
+      {
+        "severity": "critical",
+        "category": "Hardcoded credential",
+        "path": "references/methodology.md",
+        "snippet": "postgres://use…",
+        "why": "DB connection string with password hard-coded no repositório — rotacionar imediatamente."
+      }
+    ]
+  },
+  "generatedAt": "2026-06-24T14:11:40.172Z",
+  "mitigatedAt": "2026-06-24T14:11:49.265Z"
+}
